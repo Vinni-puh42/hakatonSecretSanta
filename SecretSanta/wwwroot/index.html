@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тайный Санта</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #e6edf4 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.6);
+            padding: 2rem 1.8rem;
+            transition: all 0.2s;
+        }
+        h1 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3c72, #2b4c8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sub {
+            color: #4a627a;
+            margin-bottom: 1.8rem;
+            border-left: 3px solid #2b6e9e;
+            padding-left: 0.8rem;
+            font-weight: 400;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #1f2f44;
+        }
+        input, button {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 1.2rem;
+            border: 1px solid #cbdbe0;
+            font-size: 1rem;
+            transition: 0.2s;
+            background: white;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2b6e9e;
+            box-shadow: 0 0 0 3px rgba(43,110,158,0.2);
+        }
+        button {
+            background: #1e3c72;
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background: #0f2b4f;
+            transform: translateY(-1px);
+        }
+        .result-card {
+            background: #eef3fc;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1.8rem 0 1.2rem;
+            border-left: 5px solid #2b6e9e;
+            word-break: break-word;
+        }
+        .wish-area {
+            margin: 1.5rem 0 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 2px dashed #c9dae9;
+        }
+        .friend-check {
+            background: #f9fafc;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-top: 2rem;
+            border: 1px solid #dfe6ef;
+        }
+        .friend-check h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #1e3c72;
+        }
+        .small-btn {
+            background: #4f7092;
+            margin-top: 0.3rem;
+        }
+        .small-btn:hover {
+            background: #2d4a6e;
+        }
+        .message {
+            font-size: 0.9rem;
+            margin-top: 0.7rem;
+            color: #2c6e2c;
+        }
+        .error-message {
+            color: #b91c1c;
+            background: #ffe6e6;
+            padding: 0.6rem;
+            border-radius: 1rem;
+            margin-top: 0.8rem;
+        }
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #cbd5e1, transparent);
+        }
+        footer {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: #6c7e97;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🎄 Тайный Санта</h1>
+    <div class="sub">Анонимный обмен подарками</div>
+
+    <!-- Основная форма -->
+    <div class="input-group">
+        <label>👤 Ваше имя</label>
+        <input type="text" id="userName" placeholder="Например, Александр" autocomplete="off">
+    </div>
+
+    <button id="actionBtn">✨ Участвовать / Получить подарок</button>
+
+    <!-- Блок с результатом (кто твой подопечный) -->
+    <div id="resultBlock" class="result-card" style="display: none;">
+        <div id="resultText"></div>
+        <div class="wish-area">
+            <label>🎁 Оставить пожелание для своего Тайного Санты:</label>
+            <input type="text" id="wishInput" placeholder="Напиши, что тебе было бы приятно получить...">
+            <button id="sendWishBtn" class="small-btn">📩 Отправить пожелание</button>
+            <div id="wishMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Дополнительный блок: узнать пожелание друга -->
+    <div class="friend-check">
+        <h3>🔍 Узнать пожелание (для того, кому даришь)</h3>
+        <div class="input-group" style="margin-bottom: 0.8rem;">
+            <label>Имя получателя подарка</label>
+            <input type="text" id="friendName" placeholder="Введи имя из своего задания">
+        </div>
+        <button id="getWishBtn" class="small-btn">📖 Показать пожелание</button>
+        <div id="friendWishResult" style="margin-top: 0.8rem; font-style: italic; background: white; border-radius: 1rem; padding: 0.6rem;"></div>
+    </div>
+    <footer>✨ После регистрации нового участника распределение обновляется для всех автоматически.</footer>
+</div>
+
+<script>
+    // DOM элементы
+    const userNameInput = document.getElementById('userName');
+    const actionBtn = document.getElementById('actionBtn');
+    const resultBlock = document.getElementById('resultBlock');
+    const resultText = document.getElementById('resultText');
+    const wishInput = document.getElementById('wishInput');
+    const sendWishBtn = document.getElementById('sendWishBtn');
+    const wishMessage = document.getElementById('wishMessage');
+    const friendNameInput = document.getElementById('friendName');
+    const getWishBtn = document.getElementById('getWishBtn');
+    const friendWishResult = document.getElementById('friendWishResult');
+
+    let currentUserName = '';   // запоминаем последнее успешно зарегистрированное имя
+
+    // Вспомогательная функция для запросов
+    async function apiCall(url, method, body = null) {
+        const options = {
+            method: method,
+            headers: { 'Content-Type': 'application/json' }
+        };
+        if (body) options.body = JSON.stringify(body);
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || 'Ошибка сервера');
+        }
+        return data;
+    }
+
+    // Регистрация / получение подопечного
+    async function registerOrGetGift() {
+        const name = userNameInput.value.trim();
+        if (!name) {
+            alert('Пожалуйста, введите ваше имя');
+            return;
+        }
+
+        try {
+            const data = await apiCall('/api/santa/register', 'POST', { name: name });
+            // data = { userName, giftFor }
+            currentUserName = data.userName;
+            const giftFor = data.giftFor;
+
+            if (!giftFor || giftFor === "") {
+                resultText.innerHTML = `👋 Привет, <strong>${escapeHtml(currentUserName)}</strong>!<br> ⏳ Пока нет подопечного. Как только присоединится ещё хотя бы один участник, распределение появится. Нажмите кнопку ещё раз позже.`;
+            } else {
+                resultText.innerHTML = `🎉 Привет, <strong>${escapeHtml(currentUserName)}</strong>!<br> 🎁 Твой тайный друг — <strong>${escapeHtml(giftFor)}</strong>.<br> Не забудь оставить пожелание!`;
+            }
+            resultBlock.style.display = 'block';
+            wishMessage.innerText = '';
+            wishInput.value = '';
+        } catch (err) {
+            alert('Ошибка: ' + err.message);
+        }
+    }
+
+    // Отправить пожелание
+    async function sendWish() {
+        if (!currentUserName) {
+            alert('Сначала зарегистрируйтесь / получите задание (кнопка выше)');
+            return;
+        }
+        const wish = wishInput.value.trim();
+        if (!wish) {
+            alert('Напишите своё пожелание :)');
+            return;
+        }
+        try {
+            await apiCall('/api/santa/wish', 'POST', { name: currentUserName, wish: wish });
+            wishMessage.innerText = '✅ Пожелание сохранено! Теперь твой Тайный Санта сможет его увидеть.';
+            wishMessage.style.color = '#2c6e2c';
+        } catch (err) {
+            wishMessage.innerText = '❌ Ошибка: ' + err.message;
+            wishMessage.style.color = '#b91c1c';
+        }
+    }
+
+    // Получить пожелание по имени (для друга)
+    async function getWishForFriend() {
+        const friend = friendNameInput.value.trim();
+        if (!friend) {
+            alert('Введите имя участника, чьё пожелание хотите узнать');
+            return;
+        }
+        try {
+            const data = await apiCall(`/api/santa/wish/${encodeURIComponent(friend)}`, 'GET');
+            // data = { name, wish }
+            const wishText = data.wish && data.wish.trim() !== '' ? data.wish : '😕 Пожелание пока не оставлено.';
+            friendWishResult.innerHTML = `<strong>${escapeHtml(data.name)}</strong>: ${escapeHtml(wishText)}`;
+        } catch (err) {
+            friendWishResult.innerHTML = `<span style="color:#b91c1c;">❌ ${err.message}</span>`;
+        }
+    }
+
+    // helper для защиты от XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Обработчики
+    actionBtn.addEventListener('click', registerOrGetGift);
+    sendWishBtn.addEventListener('click', sendWish);
+    getWishBtn.addEventListener('click', getWishForFriend);
+
+    // Можно также дать возможность нажать Enter в полях
+    userNameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') registerOrGetGift(); });
+    wishInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendWish(); });
+    friendNameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') getWishForFriend(); });
+</script>
+</body>
+</html>

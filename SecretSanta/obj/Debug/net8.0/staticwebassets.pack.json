@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\index.js",
+      "PackagePath": "staticwebassets\\index.js"
+    },
+    {
+      "Id": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\style.css",
+      "PackagePath": "staticwebassets\\style.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SecretSanta.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.SecretSanta.props",
+      "PackagePath": "build\\SecretSanta.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.SecretSanta.props",
+      "PackagePath": "buildMultiTargeting\\SecretSanta.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.SecretSanta.props",
+      "PackagePath": "buildTransitive\\SecretSanta.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

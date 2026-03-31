@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Hash": "oOv+fwrWgbqPXcQSSRIrgS5yw9K3XD1Gjmn2VxDalFI=",
+  "Source": "SecretSanta",
+  "BasePath": "_content/SecretSanta",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "SecretSanta\\wwwroot",
+      "Source": "SecretSanta",
+      "ContentRoot": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\",
+      "BasePath": "_content/SecretSanta",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\index.html",
+      "SourceId": "SecretSanta",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\",
+      "BasePath": "_content/SecretSanta",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    },
+    {
+      "Identity": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\index.js",
+      "SourceId": "SecretSanta",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\",
+      "BasePath": "_content/SecretSanta",
+      "RelativePath": "index.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.js"
+    },
+    {
+      "Identity": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\style.css",
+      "SourceId": "SecretSanta",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mag_m\\OneDrive\\Рабочий стол\\megagovno\\SecretSanta\\wwwroot\\",
+      "BasePath": "_content/SecretSanta",
+      "RelativePath": "style.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\style.css"
+    }
+  ]
+}
